@@ -11,6 +11,8 @@ updates:
       default-days: 3
     commit-message:
       prefix: '⬆️'
+    reviewers:
+      - 'LoicViennois'
     ignore:
       # Stay on the Node LTS line pinned in package.json devEngines
       - dependency-name: '@types/node'
@@ -34,6 +36,8 @@ updates:
       default-days: 3
     commit-message:
       prefix: '⬆️'
+    reviewers:
+      - 'LoicViennois'
     groups:
       github-actions:
         patterns: ['*']

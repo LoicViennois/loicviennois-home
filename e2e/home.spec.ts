@@ -41,6 +41,12 @@ test.describe('Home', () => {
     );
   });
 
+  test('does not load Umami outside production', async ({ page }) => {
+    await expect(
+      page.locator('script[src*="track.loicviennois.com"]'),
+    ).toHaveCount(0);
+  });
+
   test('is dark by default and remembers the chosen theme', async ({
     page,
   }) => {

@@ -21,6 +21,8 @@ import { PROJECTS } from '../lib/projects';
 const title = 'Loïc Viennois';
 const description =
   'Home of Loïc Viennois on the internet: puzzles, solvers and planners for the web.';
+// Umami only tracks Vercel production builds, never local, preview or E2E runs.
+const isProduction = process.env.VERCEL_ENV === 'production';
 ---
 
 <!doctype html>
@@ -61,6 +63,17 @@ const description =
         }
       })();
     </script>
+    {isProduction && (
+      <script
+        is:inline
+        defer
+        src="https://track.loicviennois.com/script.js"
+        data-website-id="1e730a80-6454-48c0-966c-53c2e530e827"
+        data-domains="www.loicviennois.com"
+        data-performance="true"
+        data-do-not-track="true"
+      />
+    )}
   </head>
   <body>
     <Starfield />
